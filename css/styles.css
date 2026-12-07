@@ -2935,19 +2935,30 @@ button {
   }
 
   .top-nav {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 44px 1fr 44px;
   }
 
   .nav-side {
     display: none;
   }
 
+  .brand-emblem {
+    grid-column: 2;
+    justify-self: center;
+  }
+
   .nav-toggle {
     display: flex;
+    grid-column: 3;
+    justify-self: end;
   }
 
   .hero-stage {
     min-height: auto;
+  }
+
+  .hero-artist-wrap {
+    transform: translateX(18px);
   }
 
   .hero-artist-cutout {
@@ -3138,6 +3149,10 @@ button {
 }
 
 @media (max-width: 480px) {
+  .hero-artist-wrap {
+    transform: translateX(14px);
+  }
+
   .hero-artist-cutout--side {
     height: clamp(150px, 23vh, 195px);
   }
