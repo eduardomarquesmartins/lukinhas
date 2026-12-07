@@ -83,7 +83,7 @@ window.RESENHA_CONFIG = {
       mood: "Ao Vivo",
       accent: "#4A6B2F",
       audioSrc: "assets/audio/bloco-03.mp3",
-      cover: "assets/images/cover-bloco-3.jpg",
+      cover: "assets/images/show-palco-luz.jpg",
       listenUrl: "https://www.youtube.com/watch?v=s53zyRjDhR4"
     },
     {
@@ -209,7 +209,7 @@ window.RESENHA_CONFIG = {
         "Transformamos a pista da sua festa no melhor momento da noite, unindo gerações no mesmo refrão.",
       highlights: [
         "Acolhimento de pedidos especiais dos anfitriões",
-        "Transição suave do acústico ao baile pra frente",
+        "Transição natural do acústico ao show completo",
         "Pontualidade e alinhamento técnico completo"
       ]
     },
@@ -249,7 +249,7 @@ window.RESENHA_CONFIG = {
       image: "assets/images/show-palco-banjo.jpg",
       alt: "Lukinhas de óculos escuros sorrindo e tocando banjo no palco",
       tag: "Resenha Ao Vivo",
-      caption: "Alto-astral e pagode pra frente em qualquer palco."
+      caption: "Alto-astral e pagode de verdade em qualquer palco."
     },
     {
       id: "gal-show-3",
@@ -276,7 +276,7 @@ window.RESENHA_CONFIG = {
       id: "gal-3",
       image: "assets/images/foto-03.jpg",
       alt: "Lukinhas de camiseta branca sorrindo e apontando para a câmera",
-      tag: "Resenha Pra Frente",
+      tag: "Resenha Ao Vivo",
       caption: "Conexão direta com a galera que canta junto."
     },
     {
