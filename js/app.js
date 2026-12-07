@@ -131,6 +131,10 @@
     els.mobileDrawer.hidden = true;
     els.navToggle.setAttribute("aria-expanded", "false");
     els.navToggle.setAttribute("aria-label", "Abrir menu");
+    const lightboxOpen = els.lightboxModal && !els.lightboxModal.hidden;
+    if (!lightboxOpen) {
+      document.body.style.overflow = "";
+    }
     if (shouldReturnFocus) els.navToggle.focus();
   }
 
@@ -138,10 +142,19 @@
     if (els.navToggle && els.mobileDrawer) {
       els.navToggle.addEventListener("click", () => {
         const nextOpen = els.mobileDrawer.hidden;
-        els.mobileDrawer.hidden = !nextOpen;
-        els.navToggle.setAttribute("aria-expanded", String(nextOpen));
-        els.navToggle.setAttribute("aria-label", nextOpen ? "Fechar menu" : "Abrir menu");
-        if (nextOpen) els.mobileDrawer.querySelector("a")?.focus();
+        if (nextOpen) {
+          els.mobileDrawer.hidden = false;
+          els.navToggle.setAttribute("aria-expanded", "true");
+          els.navToggle.setAttribute("aria-label", "Fechar menu");
+          document.body.style.overflow = "hidden";
+          els.mobileDrawer.querySelector("button, a")?.focus();
+        } else {
+          closeMobileDrawer();
+        }
+      });
+
+      els.mobileDrawer.addEventListener("click", (e) => {
+        if (e.target === els.mobileDrawer) closeMobileDrawer();
       });
 
       els.mobileDrawer.querySelectorAll("a, button").forEach((item) => {
