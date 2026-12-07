@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Gerenciar Agenda — Resenha do Lukinhas</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="../assets/images/favicon.png" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/agenda-admin.css" />
+</head>
+<body class="admin-body dark-watermark">
+  <header class="admin-topbar">
+    <div class="container admin-topbar-inner">
+      <div class="admin-brand">
+        <a href="../" class="admin-back-link" aria-label="Voltar ao site principal">← Voltar ao site</a>
+        <img src="../assets/images/logo-branco.webp" alt="Resenha do Lukinhas" class="admin-logo" width="1578" height="696" />
+        <span class="admin-title-pill">GERENCIAR AGENDA</span>
+      </div>
+
+      <div class="admin-user-bar" id="admin-user-bar" hidden>
+        <span class="admin-user-email" id="admin-user-email"></span>
+        <button type="button" class="btn-editorial btn-editorial--outline btn-editorial--sm" id="logout-btn">SAIR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- AVISO QUANDO FIREBASE AINDA NÃO FOI CONFIGURADO -->
+    <section class="admin-banner-warn" id="setup-warning" hidden role="status">
+      <div>
+        <strong>Firebase ainda não configurado</strong>
+        <p>
+          Cole as chaves do seu projeto em <code>js/firebase-config.js</code> para ativar o login e salvar os shows no banco.
+          Veja o passo a passo completo no arquivo <code>FIREBASE-SETUP.md</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- TELA DE LOGIN -->
+    <section class="admin-auth-wrap" id="auth-section">
+      <div class="admin-card admin-auth-card">
+        <span class="admin-eyebrow">ÁREA RESTRITA • PRODUÇÃO</span>
+        <h1>ENTRAR NA AGENDA</h1>
+        <p class="admin-auth-sub">Use o e-mail e a senha cadastrados no Firebase Authentication para editar as datas do site.</p>
+
+        <form id="login-form" class="admin-form" novalidate>
+          <div class="admin-field">
+            <label for="login-email">E-MAIL</label>
+            <input type="email" id="login-email" autocomplete="username" placeholder="producao@exemplo.com" required />
+          </div>
+
+          <div class="admin-field">
+            <label for="login-password">SENHA</label>
+            <input type="password" id="login-password" autocomplete="current-password" placeholder="••••••••" required />
+          </div>
+
+          <p class="admin-error-msg" id="login-error" hidden role="alert"></p>
+
+          <button type="submit" class="btn-editorial btn-editorial--yellow admin-submit-btn" id="login-submit-btn">
+            ENTRAR
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAINEL DE GERENCIAMENTO -->
+    <section class="admin-dashboard" id="dashboard-section" hidden>
+      <div class="admin-grid">
+        <!-- COLUNA ESQUERDA: FORMULÁRIO + PRÉVIA -->
+        <div class="admin-editor-col">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <div>
+                <span class="admin-eyebrow" id="form-mode-eyebrow">NOVO SHOW</span>
+                <h2 id="form-mode-title">ADICIONAR DATA</h2>
+              </div>
+              <button type="button" class="btn-editorial btn-editorial--outline btn-editorial--sm" id="cancel-edit-btn" hidden>
+                CANCELAR EDIÇÃO
+              </button>
+            </div>
+
+            <form id="show-form" class="admin-form-grid">
+              <input type="hidden" id="show-id" value="" />
+
+              <div class="admin-field">
+                <label for="show-date">DATA DO SHOW</label>
+                <input type="date" id="show-date" required />
+              </div>
+
+              <div class="admin-field">
+                <label for="show-uf">UF / REGIÃO</label>
+                <input type="text" id="show-uf" maxlength="4" placeholder="Ex.: RS, SP, RJ" required />
+              </div>
+
+              <div class="admin-field admin-field--full">
+                <label for="show-event">NOME DO EVENTO / CASA</label>
+                <input type="text" id="show-event" maxlength="42" placeholder="Ex.: TARDEZINHA NA ORLA" required />
+              </div>
+
+              <div class="admin-field">
+                <label for="show-city">CIDADE</label>
+                <input type="text" id="show-city" maxlength="32" placeholder="Ex.: PORTO ALEGRE" required />
+              </div>
+
+              <div class="admin-field">
+                <label for="show-status">SUBTÍTULO / FORMATO</label>
+                <input type="text" id="show-status" maxlength="32" placeholder="Ex.: Roda 360° / Show Completo" />
+              </div>
+
+              <div class="admin-field admin-field--full">
+                <label>COR DO CARD</label>
+                <div class="admin-variant-pills">
+                  <label class="variant-pill">
+                    <input type="radio" name="show-variant" value="olive" checked />
+                    <span class="variant-dot variant-dot--olive"></span>
+                    <span>Oliva</span>
+                  </label>
+                  <label class="variant-pill">
+                    <input type="radio" name="show-variant" value="forest" />
+                    <span class="variant-dot variant-dot--forest"></span>
+                    <span>Verde Musgo</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="admin-field admin-field--full">
+                <label for="show-cta-action">AO CLICAR NO CARD, ABRIR:</label>
+                <select id="show-cta-action">
+                  <option value="whatsapp">WhatsApp da produção</option>
+                  <option value="instagram">Instagram oficial (@resenhadolukinhas)</option>
+                  <option value="custom">Link personalizado (Sympla, ingressos, etc.)</option>
+                </select>
+              </div>
+
+              <div class="admin-field admin-field--full" id="show-cta-url-wrap" hidden>
+                <label for="show-cta-url">URL DO INGRESSO / EVENTO</label>
+                <input type="url" id="show-cta-url" placeholder="https://www.sympla.com.br/..." />
+              </div>
+
+              <div class="admin-field admin-field--full admin-form-actions">
+                <button type="submit" class="btn-editorial btn-editorial--yellow" id="save-show-btn">
+                  SALVAR SHOW
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-preview-card">
+            <span class="admin-eyebrow">PRÉVIA NO SITE</span>
+            <div class="admin-preview-stage" id="card-preview-slot"></div>
+          </div>
+        </div>
+
+        <!-- COLUNA DIREITA: LISTA DE SHOWS CADASTRADOS -->
+        <div class="admin-card admin-list-card">
+          <div class="admin-card-head">
+            <div>
+              <span class="admin-eyebrow">BANCO DE DADOS • FIRESTORE</span>
+              <h2>DATAS CADASTRADAS <span class="admin-count-badge" id="shows-count">0</span></h2>
+            </div>
+
+            <button
+              type="button"
+              class="btn-editorial btn-editorial--outline btn-editorial--sm"
+              id="import-samples-btn"
+              hidden
+            >
+              IMPORTAR EXEMPLOS
+            </button>
+          </div>
+
+          <p class="admin-list-note">
+            Shows com data anterior a hoje ficam salvos aqui para histórico, mas são ocultados automaticamente do site público.
+          </p>
+
+          <div class="admin-shows-list" id="shows-list">
+            <p class="admin-empty-msg">Carregando agenda...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script type="module" src="../js/agenda-admin.js"></script>
+</body>
+</html>

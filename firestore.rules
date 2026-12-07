@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function calendarDate(value) {
+      let parts = value.split('-');
+      let year = int(parts[0]);
+      let month = int(parts[1]);
+      let day = int(parts[2]);
+      let leap = year % 400 == 0 || (year % 4 == 0 && year % 100 != 0);
+      return year > 0 && day <= (month == 2 ? (leap ? 29 : 28) : (month in [4, 6, 9, 11] ? 30 : 31));
+    }
+    function validShow() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['date', 'month', 'day', 'uf', 'event', 'city', 'status', 'variant', 'ctaAction', 'ctaUrl', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['date', 'month', 'day', 'uf', 'event', 'city', 'status', 'variant', 'ctaAction', 'ctaUrl', 'createdAt', 'updatedAt'])
+        && d.date is string && d.date.matches('[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])')
+        && calendarDate(d.date)
+        && d.month in ['JANEIRO', 'FEVEREIRO', 'MARÇO', 'ABRIL', 'MAIO', 'JUNHO', 'JULHO', 'AGOSTO', 'SETEMBRO', 'OUTUBRO', 'NOVEMBRO', 'DEZEMBRO']
+        && d.day is string && d.day.matches('(0[1-9]|[12][0-9]|3[01])')
+        && d.uf is string && d.uf.matches('[A-Z]{2}')
+        && d.event is string && d.event.size() > 0 && d.event.size() <= 160
+        && d.city is string && d.city.size() > 0 && d.city.size() <= 160
+        && d.status is string && d.status.size() > 0 && d.status.size() <= 160
+        && d.variant in ['olive', 'forest']
+        && d.ctaAction in ['whatsapp', 'instagram', 'linktree', 'custom']
+        && d.ctaUrl is string && d.ctaUrl.size() <= 2048
+        && ((d.ctaAction == 'custom' && d.ctaUrl.matches('https?://[a-zA-Z0-9.-]+(:[0-9]+)?([/?#][^\\s]*)?'))
+          || (d.ctaAction != 'custom' && d.ctaUrl == ''))
+        && d.createdAt is timestamp && d.updatedAt is timestamp
+        && d.updatedAt == request.time;
+    }
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+    match /agenda/{showId} {
+      allow read: if true;
+      allow create: if isAdmin() && validShow() && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin() && validShow() && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
