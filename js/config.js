@@ -83,7 +83,7 @@ window.RESENHA_CONFIG = {
       mood: "Ao Vivo",
       accent: "#4A6B2F",
       audioSrc: "assets/audio/bloco-03.mp3",
-      cover: "assets/images/show-palco-luz.jpg",
+      cover: "assets/images/cover-bloco-3.jpg",
       listenUrl: "https://www.youtube.com/watch?v=s53zyRjDhR4"
     },
     {
