@@ -1882,10 +1882,10 @@ button {
 }
 
 .story-red {
-  background-color: var(--crimson);
-  background-image: radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
-    repeating-linear-gradient(-35deg, rgba(140, 8, 16, 0.18) 0 12px, transparent 12px 34px);
-  color: var(--white);
+  background-color: var(--yellow);
+  background-image: radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.22) 0%, transparent 45%),
+    repeating-linear-gradient(-35deg, rgba(17, 17, 17, 0.09) 0 12px, transparent 12px 34px);
+  color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -1904,6 +1904,21 @@ button {
   line-height: 0.96;
   letter-spacing: 0.01em;
   text-transform: uppercase;
+}
+
+.story-red-content .btn-editorial--yellow {
+  background-color: var(--ink);
+  color: var(--yellow);
+}
+
+.story-red-content .btn-editorial--yellow:hover {
+  background-color: var(--black-elevated);
+  color: var(--yellow-hover);
+}
+
+.story-red-content .btn-editorial--yellow:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
 }
 
 .story-photo {
